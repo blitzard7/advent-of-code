@@ -1,0 +1,34 @@
+name: typescript
+
+on:
+  push:
+    branches: [main]
+    paths: ["typescript/**", ".github/workflows/typescript.yml"]
+  pull_request:
+    paths: ["typescript/**", ".github/workflows/typescript.yml"]
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: typescript
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: typescript/.nvmrc
+
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: typescript/package.json
+          cache: true
+          cache_dependency_path: typescript/pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm lint

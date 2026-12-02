@@ -1,0 +1,27 @@
+{
+  // tsc only type-checks here; Node runs the .ts files directly (type stripping).
+  // That's why imports use explicit ".ts" extensions and only erasable syntax is allowed
+  // (no enums, namespaces or constructor parameter properties).
+  "compilerOptions": {
+    "target": "esnext",
+    "lib": ["esnext"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node"],
+
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+
+    "strict": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    // Deliberately off: rows[y][x] would become T | undefined everywhere,
+    // which is a lot of noise for puzzle code. Turn on if you prefer strictness.
+    "noUncheckedIndexedAccess": false,
+
+    "skipLibCheck": true
+  },
+  "include": ["src", "tools", "vitest.config.ts", "vitest.setup.ts"]
+}

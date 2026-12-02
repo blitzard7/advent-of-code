@@ -1,0 +1,10 @@
+# Advent of Code asks not to publish puzzle text or inputs.
+# Everything under inputs/ stays local, except the README.
+inputs/*
+!inputs/README.md
+
+.env
+
+node_modules/
+.DS_Store
+.idea/
