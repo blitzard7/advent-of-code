@@ -20,9 +20,7 @@ describe("puzzle", () => {
     const day7 = { year: 2026, day: 7 };
     expect(isUnlocked(day7, at("2026-12-07T04:59:00Z"))).toBe(false); // 23:59 in New York
     expect(isUnlocked(day7, at("2026-12-07T05:00:00Z"))).toBe(true); // 00:00
-    expect(
-      isUnlocked({ year: 2025, day: 12 }, at("2026-06-01T00:00:00Z")),
-    ).toBe(true);
+    expect(isUnlocked({ year: 2025, day: 12 }, at("2026-06-01T00:00:00Z"))).toBe(true);
   });
 
   test("the current event is this year's from December 1st, otherwise last year's", () => {
@@ -33,12 +31,8 @@ describe("puzzle", () => {
 
   test("no arguments means today's puzzle, but only in December", () => {
     expect(parsePuzzle([], december7)).toEqual({ year: 2026, day: 7 });
-    expect(() => parsePuzzle([], at("2026-11-20T12:00:00Z"))).toThrow(
-      "isn't running",
-    );
-    expect(() => parsePuzzle([], at("2026-12-13T12:00:00Z"))).toThrow(
-      "isn't running",
-    );
+    expect(() => parsePuzzle([], at("2026-11-20T12:00:00Z"))).toThrow("isn't running");
+    expect(() => parsePuzzle([], at("2026-12-13T12:00:00Z"))).toThrow("isn't running");
   });
 
   test("checks year and day", () => {
@@ -47,17 +41,13 @@ describe("puzzle", () => {
       day: 25,
     });
     for (const args of [["2024"], ["2024", "5", "6"]]) {
-      expect(() => parsePuzzle(args, december7)).toThrow(
-        "Pass a year and a day",
-      );
+      expect(() => parsePuzzle(args, december7)).toThrow("Pass a year and a day");
     }
     for (const year of ["2014", "2027", "24", "2024.0", "-1"]) {
       expect(() => parsePuzzle([year, "1"], december7)).toThrow("Year must be");
     }
     for (const day of ["0", "13", "1e1", "5x", ""]) {
-      expect(() => parsePuzzle(["2025", day], december7)).toThrow(
-        "has days 1–12",
-      );
+      expect(() => parsePuzzle(["2025", day], december7)).toThrow("has days 1–12");
     }
   });
 });

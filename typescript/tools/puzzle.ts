@@ -40,9 +40,7 @@ export function parseYear(arg: string, now = new Date()) {
   const year = Number(arg);
   const thisYear = newYorkDate(now).year;
   if (!/^\d+$/.test(arg) || year < 2015 || year > thisYear) {
-    throw new UserError(
-      `Year must be between 2015 and ${thisYear}, got "${arg}".`,
-    );
+    throw new UserError(`Year must be between 2015 and ${thisYear}, got "${arg}".`);
   }
   return year;
 }
@@ -51,9 +49,7 @@ export function parsePuzzle(args: string[], now = new Date()): Puzzle {
   if (args.length === 0) {
     const today = newYorkDate(now);
     if (today.month !== 12 || today.day > daysIn(today.year)) {
-      throw new UserError(
-        "Advent of Code isn't running right now. Pass a year and day.",
-      );
+      throw new UserError("Advent of Code isn't running right now. Pass a year and day.");
     }
     return { year: today.year, day: today.day };
   }

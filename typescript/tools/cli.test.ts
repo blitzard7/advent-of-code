@@ -18,9 +18,7 @@ describe("solveDay", () => {
 
   beforeEach(() => {
     output = [];
-    vi.spyOn(console, "log").mockImplementation((line: string) =>
-      output.push(line),
-    );
+    vi.spyOn(console, "log").mockImplementation((line: string) => output.push(line));
   });
 
   test("prints answers with ✓/✗ against answers.txt and can save them", async () => {
@@ -46,9 +44,7 @@ describe("solveDay", () => {
   });
 
   test("asks to create the day first", async () => {
-    await expect(solveDay({ year: 2019, day: 2 })).rejects.toThrow(
-      "pnpm new 2019 2",
-    );
+    await expect(solveDay({ year: 2019, day: 2 })).rejects.toThrow("pnpm new 2019 2");
   });
 
   test("--example runs part 2 on example2.txt when there is one", async () => {
@@ -57,10 +53,7 @@ describe("solveDay", () => {
     mkdirSync(path.dirname(puzzleFile(day, "example.txt")), {
       recursive: true,
     });
-    writeFileSync(
-      dayFile(day),
-      "export const part1 = (i) => i; export const part2 = (i) => i;",
-    );
+    writeFileSync(dayFile(day), "export const part1 = (i) => i; export const part2 = (i) => i;");
     writeFileSync(puzzleFile(day, "example.txt"), "first");
     writeFileSync(puzzleFile(day, "example2.txt"), "second");
 
@@ -74,10 +67,7 @@ describe("solveDay", () => {
 
   test("--example says when the example is still missing", async () => {
     const day = { year: 2019, day: 4 };
-    writeFileSync(
-      dayFile(day),
-      "export const part1 = () => 0; export const part2 = () => 0;",
-    );
+    writeFileSync(dayFile(day), "export const part1 = () => 0; export const part2 = () => 0;");
 
     expect(await solveDay(day, true)).toBe(true);
     expect(output).toContain("  no example yet");

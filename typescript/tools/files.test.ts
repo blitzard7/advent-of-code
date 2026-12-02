@@ -26,12 +26,8 @@ const write = (name: string, content: string) => {
 
 describe("files", () => {
   test("paths use a two-digit day", () => {
-    expect(path.relative(ROOT, puzzleFile(puzzle, "input.txt"))).toBe(
-      "inputs/2020/03/input.txt",
-    );
-    expect(path.relative(ROOT, dayFile(puzzle))).toBe(
-      "typescript/src/2020/day03.ts",
-    );
+    expect(path.relative(ROOT, puzzleFile(puzzle, "input.txt"))).toBe("inputs/2020/03/input.txt");
+    expect(path.relative(ROOT, dayFile(puzzle))).toBe("typescript/src/2020/day03.ts");
   });
 
   test("puzzle files: \\n line endings, no trailing newline, undefined if missing", () => {
@@ -56,9 +52,7 @@ describe("files", () => {
     const target = path.join(ROOT, "created", "target.txt");
     writeFileSync(target, "keep me");
     symlinkSync(target, path.join(ROOT, "created", "link.txt"));
-    expect(createFile(path.join(ROOT, "created", "link.txt"), "evil")).toBe(
-      false,
-    );
+    expect(createFile(path.join(ROOT, "created", "link.txt"), "evil")).toBe(false);
     expect(readFileSync(target, "utf8")).toBe("keep me");
   });
 

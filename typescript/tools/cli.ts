@@ -21,14 +21,7 @@ import {
   readPuzzleFile,
   writeAnswers,
 } from "./files.ts";
-import {
-  currentEvent,
-  daysIn,
-  type Puzzle,
-  parsePuzzle,
-  parseYear,
-  UserError,
-} from "./puzzle.ts";
+import { currentEvent, daysIn, type Puzzle, parsePuzzle, parseYear, UserError } from "./puzzle.ts";
 
 const USAGE = `
   pnpm new   [year day]      day file, empty example.txt, your input
@@ -50,9 +43,7 @@ async function newDay(puzzle: Puzzle) {
   ];
   for (const [file, content] of files) {
     console.log(
-      createFile(file, content)
-        ? `✓ created  ${show(file)}`
-        : `• exists   ${show(file)}`,
+      createFile(file, content) ? `✓ created  ${show(file)}` : `• exists   ${show(file)}`,
     );
   }
 
@@ -78,9 +69,7 @@ export async function solveDay(puzzle: Puzzle, example = false, save = false) {
       `No solution for ${puzzle.year} day ${puzzle.day} yet: pnpm new ${puzzle.year} ${puzzle.day}`,
     );
   }
-  console.log(
-    `\n${puzzle.year} · day ${pad(puzzle.day)}${example ? " (example)" : ""}`,
-  );
+  console.log(`\n${puzzle.year} · day ${pad(puzzle.day)}${example ? " (example)" : ""}`);
 
   const input = readPuzzleFile(puzzle, example ? "example.txt" : "input.txt");
   if (!input) {
@@ -88,10 +77,7 @@ export async function solveDay(puzzle: Puzzle, example = false, save = false) {
     return true;
   }
   // Part 2 sometimes comes with its own example.
-  const inputs = [
-    input,
-    (example && readPuzzleFile(puzzle, "example2.txt")) || input,
-  ];
+  const inputs = [input, (example && readPuzzleFile(puzzle, "example2.txt")) || input];
 
   const solution = await import(pathToFileURL(dayFile(puzzle)).href);
   // answers.txt holds the answers for the real input, so the example gets no ✓/✗.
@@ -111,9 +97,7 @@ export async function solveDay(puzzle: Puzzle, example = false, save = false) {
       verdict = answer === want ? "✓" : `✗ expected ${want}`;
       correct &&= answer === want;
     }
-    console.log(
-      `  part ${part}  ${answer.padEnd(20)} ${ms.padStart(8)} ms  ${verdict}`,
-    );
+    console.log(`  part ${part}  ${answer.padEnd(20)} ${ms.padStart(8)} ms  ${verdict}`);
   }
 
   if (save) writeAnswers(puzzle, answers);
@@ -131,13 +115,10 @@ function solvedDays(year: number): Puzzle[] {
 }
 
 async function solve(args: string[], example: boolean, save: boolean) {
-  if (example && save)
-    throw new UserError("--save only stores answers for your real input.");
+  if (example && save) throw new UserError("--save only stores answers for your real input.");
   // Only the day that was just checked, so a broken day can't overwrite good answers.
   if (save && args.length !== 2) {
-    throw new UserError(
-      "--save needs a year and day, e.g. pnpm solve 2026 1 --save.",
-    );
+    throw new UserError("--save needs a year and day, e.g. pnpm solve 2026 1 --save.");
   }
   let puzzles: Puzzle[];
   if (args.length === 0) puzzles = solvedDays(currentEvent());
@@ -177,8 +158,7 @@ async function main() {
 if (process.argv[1] === import.meta.filename) {
   main().catch((error) => {
     // Bugs keep their stack trace, wrong input only gets a message.
-    const wrongInput =
-      error instanceof UserError || error.code?.startsWith("ERR_PARSE_ARGS");
+    const wrongInput = error instanceof UserError || error.code?.startsWith("ERR_PARSE_ARGS");
     if (!wrongInput) throw error;
     console.error(`✗ ${error.message}`);
     process.exitCode = 1;

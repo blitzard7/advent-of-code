@@ -9,8 +9,7 @@ import path from "node:path";
 import type { Puzzle } from "./puzzle.ts";
 
 // Tests point AOC_ROOT at a temporary folder (see vitest.setup.ts).
-export const ROOT =
-  process.env.AOC_ROOT ?? path.resolve(import.meta.dirname, "../..");
+export const ROOT = process.env.AOC_ROOT ?? path.resolve(import.meta.dirname, "../..");
 const TEMPLATES = path.resolve(import.meta.dirname, "../templates");
 
 export const pad = (day: number) => String(day).padStart(2, "0");
@@ -26,9 +25,7 @@ export const puzzleFile = ({ year, day }: Puzzle, name: string) =>
 export function readPuzzleFile(puzzle: Puzzle, name: string) {
   const file = puzzleFile(puzzle, name);
   if (!existsSync(file)) return undefined;
-  return readFileSync(file, "utf8")
-    .replaceAll("\r\n", "\n")
-    .replace(/\n+$/, "");
+  return readFileSync(file, "utf8").replaceAll("\r\n", "\n").replace(/\n+$/, "");
 }
 
 // Line 1 = part 1, line 2 = part 2. An empty line means not solved yet.

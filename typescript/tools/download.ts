@@ -26,10 +26,8 @@ export async function downloadInput(puzzle: Puzzle) {
     // .env is optional, the shell can set the variables too
   }
   const { AOC_SESSION, AOC_USER_AGENT } = process.env;
-  if (!AOC_SESSION)
-    throw new UserError("AOC_SESSION is missing: see .env.example.");
-  if (!AOC_USER_AGENT)
-    throw new UserError("AOC_USER_AGENT is missing: see .env.example.");
+  if (!AOC_SESSION) throw new UserError("AOC_SESSION is missing: see .env.example.");
+  if (!AOC_USER_AGENT) throw new UserError("AOC_USER_AGENT is missing: see .env.example.");
 
   const url = `https://adventofcode.com/${puzzle.year}/day/${puzzle.day}/input`;
   const response = await fetch(url, {

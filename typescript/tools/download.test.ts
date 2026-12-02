@@ -34,9 +34,7 @@ describe("downloadInput", () => {
   test("downloads once, with cookie and user agent, never following redirects", async () => {
     const puzzle = { year: 2021, day: 4 };
     expect(await downloadInput(puzzle)).toBe(true);
-    expect(readFileSync(puzzleFile(puzzle, "input.txt"), "utf8")).toBe(
-      "1\n2\n",
-    );
+    expect(readFileSync(puzzleFile(puzzle, "input.txt"), "utf8")).toBe("1\n2\n");
 
     const [url, options] = fetchMock.mock.calls[0];
     expect(url).toBe("https://adventofcode.com/2021/day/4/input");
@@ -66,18 +64,8 @@ describe("downloadInput", () => {
 
   test.each([
     ["a locked puzzle", { year: 2026, day: 8 }, {}, "isn't unlocked yet"],
-    [
-      "no session",
-      { year: 2021, day: 7 },
-      { AOC_SESSION: "" },
-      "AOC_SESSION is missing",
-    ],
-    [
-      "no user agent",
-      { year: 2021, day: 8 },
-      { AOC_USER_AGENT: "" },
-      "AOC_USER_AGENT is missing",
-    ],
+    ["no session", { year: 2021, day: 7 }, { AOC_SESSION: "" }, "AOC_SESSION is missing"],
+    ["no user agent", { year: 2021, day: 8 }, { AOC_USER_AGENT: "" }, "AOC_USER_AGENT is missing"],
   ])("sends no request for %s", async (_, which, env, message) => {
     for (const [key, value] of Object.entries(env)) vi.stubEnv(key, value);
     await expect(downloadInput(which)).rejects.toThrow(message);
@@ -90,9 +78,7 @@ describe("downloadInput", () => {
       "HTTP 400 (session cookie expired?)",
     );
     fetchMock.mockRejectedValue(new TypeError("fetch failed"));
-    await expect(downloadInput({ year: 2021, day: 6 })).rejects.toThrow(
-      UserError,
-    );
+    await expect(downloadInput({ year: 2021, day: 6 })).rejects.toThrow(UserError);
     expect(readPuzzleFile({ year: 2021, day: 6 }, "input.txt")).toBeUndefined();
   });
 });
