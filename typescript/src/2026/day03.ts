@@ -40,7 +40,7 @@ export function part1(input: string) {
         const bottomRight = inBounds && rows[bottomRow][c2];
 
         // if bottomLeft and bottomRight contains a tree we know we have a square
-        if (bottomLeft === "#" && bottomRight == "#") {
+        if (bottomLeft === "#" && bottomRight === "#") {
           squareCount++;
         }
 
