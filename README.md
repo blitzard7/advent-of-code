@@ -1,8 +1,6 @@
 # 🎄 Advent of Code
 
-My solutions for [Advent of Code](https://adventofcode.com) in TypeScript and the small
-setup I built around them: one command creates a new day, each solution gets checked on
-the puzzle's example first and accepted answers stay checkable later on.
+My solutions for [Advent of Code](https://adventofcode.com) written in TypeScript.
 
 ## Solutions
 
